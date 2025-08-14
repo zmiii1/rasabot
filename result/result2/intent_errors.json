@@ -1,0 +1,10 @@
+[
+  {
+    "text": "ada trip island",
+    "intent": "ask_trip_options",
+    "intent_prediction": {
+      "name": "select_trip_island",
+      "confidence": 0.5266185402870178
+    }
+  }
+]

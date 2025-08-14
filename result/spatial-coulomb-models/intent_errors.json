@@ -1,0 +1,34 @@
+[
+  {
+    "text": "dimana lokasi villa kalicaa?",
+    "intent": "ask_hotel_facilities",
+    "intent_prediction": {
+      "name": "ask_location",
+      "confidence": 0.8345912098884583
+    }
+  },
+  {
+    "text": "fasilitas lalassa beach club",
+    "intent": "ask_specific_facilities",
+    "intent_prediction": {
+      "name": "ask_hotel_facilities",
+      "confidence": 0.5349680185317993
+    }
+  },
+  {
+    "text": "fasilitas di kalicaa",
+    "intent": "ask_specific_facilities",
+    "intent_prediction": {
+      "name": "ask_hotel_facilities",
+      "confidence": 0.4913618564605713
+    }
+  },
+  {
+    "text": "ada trip island",
+    "intent": "ask_trip_options",
+    "intent_prediction": {
+      "name": "select_trip_island",
+      "confidence": 0.400417298078537
+    }
+  }
+]

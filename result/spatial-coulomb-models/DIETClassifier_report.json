@@ -1,0 +1,56 @@
+{
+  "complaint_type": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 5,
+    "confused_with": {}
+  },
+  "has_pool": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 8,
+    "confused_with": {}
+  },
+  "room_type": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 6,
+    "confused_with": {}
+  },
+  "location_type": {
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1-score": 0.7499999999999999,
+    "support": 3,
+    "confused_with": {}
+  },
+  "budget_range": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 4,
+    "confused_with": {}
+  },
+  "micro avg": {
+    "precision": 0.9285714285714286,
+    "recall": 1.0,
+    "f1-score": 0.962962962962963,
+    "support": 26
+  },
+  "macro avg": {
+    "precision": 0.9199999999999999,
+    "recall": 1.0,
+    "f1-score": 0.95,
+    "support": 26
+  },
+  "weighted avg": {
+    "precision": 0.9538461538461539,
+    "recall": 1.0,
+    "f1-score": 0.9711538461538461,
+    "support": 26
+  },
+  "accuracy": 0.9984051036682615
+}

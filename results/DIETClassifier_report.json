@@ -1,0 +1,56 @@
+{
+  "complaint_type": {
+    "precision": 0.3333333333333333,
+    "recall": 0.25,
+    "f1-score": 0.28571428571428575,
+    "support": 4,
+    "confused_with": {}
+  },
+  "has_pool": {
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1-score": 0.8571428571428571,
+    "support": 16,
+    "confused_with": {}
+  },
+  "hotel_name": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 7,
+    "confused_with": {}
+  },
+  "budget_range": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 4,
+    "confused_with": {}
+  },
+  "room_type": {
+    "precision": 1.0,
+    "recall": 0.3181818181818182,
+    "f1-score": 0.4827586206896552,
+    "support": 22,
+    "confused_with": {}
+  },
+  "micro avg": {
+    "precision": 0.9230769230769231,
+    "recall": 0.4528301886792453,
+    "f1-score": 0.6075949367088607,
+    "support": 53
+  },
+  "macro avg": {
+    "precision": 0.6666666666666666,
+    "recall": 0.4636363636363637,
+    "f1-score": 0.5251231527093596,
+    "support": 53
+  },
+  "weighted avg": {
+    "precision": 0.8176100628930817,
+    "recall": 0.4528301886792453,
+    "f1-score": 0.556185519100288,
+    "support": 53
+  },
+  "accuracy": 0.9796954314720813
+}

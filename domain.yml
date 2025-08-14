@@ -1,0 +1,420 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - bot_challenge
+  - ask_hotel_info
+  - ask_offerings
+  - ask_family_gathering
+  - ask_corporate_gathering  
+  - ask_meeting_room
+  - select_hotel
+  - select_discount_room
+  - select_water_sport
+  - select_trip_island
+  - select_family_package
+  - select_meeting_package
+  - book_now
+  - more_details
+  - ask_checkin_checkout
+  - ask_breakfast
+  - ask_children_fee
+  - ask_airport_shuttle
+  - ask_wifi
+  - ask_meeting_facilities
+  - ask_meeting_capacity
+  - ask_meeting_packages
+  - ask_urgent_booking
+  - ask_room_layout
+  - ask_promos
+  - ask_group_discount
+  - ask_corporate_rate
+  - ask_newsletter
+  - ask_gathering_packages
+  - ask_gathering_price  
+  - ask_gathering_facilities
+  - ask_mc_services
+  - ask_beaches
+  - ask_watersport_available
+  - ask_watersport_types
+  - ask_watersport_price
+  - ask_reservation_tutorial
+  - ask_trip_options
+  - ask_hotel_list  
+  - ask_hotel_facilities  
+  - thanks
+  - out_of_scope
+  - select_room_type
+  - filter_by_budget
+  - show_all_rooms
+  - filter_all_rooms
+  - back_to_menu
+  - call_hotline
+  - select_hotel_tanjung_lesung
+  - select_hotel_kalicaa_villa
+  - select_hotel_ladda_bay
+  - select_hotel_lalassa_beach
+  - ask_location
+  - ask_distance_from_airport
+  - complaint_room_issue
+  - user_frustration
+  - filter_kalicaa_pool
+  - ask_specific_facilities
+  - ask_transportation
+  - help_faq
+  - show_all_kalicaa_rooms
+
+entities:
+  - hotel_name
+  - room_type
+  - offering_type
+  - package_duration
+  - meeting_duration
+  - gathering_type
+  - budget_range
+  - has_pool
+  - location_type
+  - complaint_type
+  - language
+
+slots:
+  user_language:
+    type: categorical
+    values:
+      - indonesian
+      - english
+    initial_value: indonesian
+    mappings:
+      - type: custom
+        action: action_detect_language
+
+  selected_hotel:
+    type: categorical
+    values:
+      - tanjung_lesung
+      - kalicaa_villa
+      - ladda_bay
+      - lalassa_beach
+    mappings:
+    - type: from_entity
+      entity: hotel_name
+
+  selected_room:
+    type: text
+    mappings:
+    - type: from_entity
+      entity: room_type
+      
+  selected_offering:
+    type: categorical
+    values:
+      - discount_room
+      - water_sport
+      - trip_island
+    mappings:
+    - type: from_entity
+      entity: offering_type
+  
+  budget_preference:
+    type: categorical
+    values:
+      - budget
+      - mid_range
+      - luxury
+    mappings:
+    - type: from_entity
+      entity: budget_range
+      
+  selected_package:
+    type: categorical
+    values:
+      - one_day
+      - full_day
+      - long_stay
+      - half_day
+    mappings:
+    - type: from_entity
+      entity: package_duration
+
+  gathering_context:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: custom
+
+  # NEW SLOT
+  pool_preference:
+    type: categorical
+    values:
+      - yes
+      - no
+    mappings:
+    - type: from_entity
+      entity: has_pool
+
+responses:
+  utter_greet:
+    - condition:
+        - type: slot
+          name: user_language
+          value: english
+      text: "🏨 Hello! Welcome to TLbot - Tanjung Lesung Virtual Assistant! 😊\n\nI'm ready to help you with hotel information and our services. Please choose from the menu below:"
+      buttons:
+        - title: "🏨 Hotels"
+          payload: '/ask_hotel_info'
+        - title: "🎁 Special Offers"
+          payload: '/ask_offerings'
+        - title: "👨‍👩‍👧‍👦 Family Gathering"
+          payload: '/ask_family_gathering'
+        - title: "🏢 Meeting Room"
+          payload: '/ask_meeting_room'
+    
+    - text: "🏨 Halo! Selamat datang di TLbot - Asisten Virtual Tanjung Lesung! 😊\n\nSaya siap membantu Anda dengan informasi hotel dan layanan kami. Silakan pilih menu di bawah ini:"
+      buttons:
+        - title: "🏨 Hotel"
+          payload: '/ask_hotel_info'
+        - title: "🎁 Offering"
+          payload: '/ask_offerings'
+        - title: "👨‍👩‍👧‍👦 Family Gathering"
+          payload: '/ask_family_gathering'
+        - title: "🏢 Meeting Room"
+          payload: '/ask_meeting_room'
+
+  utter_show_hotels:
+    - condition:
+        - type: slot
+          name: user_language
+          value: english
+      text: "🏨 Here are our charming hotel options:"
+      buttons:
+        - title: "🏖️ Tanjung Lesung Beach Resort"
+          payload: '/select_hotel_tanjung_lesung'
+        - title: "🏡 Kalicaa Villa"
+          payload: '/select_hotel_kalicaa_villa'
+        - title: "🌊 Ladda Bay Village"
+          payload: '/select_hotel_ladda_bay'
+        - title: "🏖️ Lalassa Beach Club"
+          payload: '/select_hotel_lalassa_beach'
+    
+    - text: "🏨 Berikut pilihan hotel kami yang menawan:"
+      buttons:
+        - title: "🏖️ Tanjung Lesung Beach Resort"
+          payload: '/select_hotel_tanjung_lesung'
+        - title: "🏡 Kalicaa Villa"
+          payload: '/select_hotel_kalicaa_villa'
+        - title: "🌊 Ladda Bay Village"
+          payload: '/select_hotel_ladda_bay'
+        - title: "🏖️ Lalassa Beach Club"
+          payload: '/select_hotel_lalassa_beach'
+
+  utter_goodbye:
+    - condition:
+        - type: slot
+          name: user_language
+          value: english
+      text: "Thank you for using TLbot! Have a wonderful day! 👋😊"
+    
+    - text: "Terima kasih telah menggunakan TLbot! Semoga hari Anda menyenangkan! 👋😊"
+
+  utter_iamabot:
+  - text: "Saya TLbot, asisten virtual Tanjung Lesung yang siap membantu Anda 24/7! 🤖✨"
+
+  utter_show_offerings:
+  - text: "🎁 Penawaran menarik untuk Anda:"
+    buttons:
+    - title: "💰 Discount Room"
+      payload: '/select_discount_room'
+    - title: "🏄‍♂️ Water Sport"
+      payload: '/select_water_sport'
+    - title: "🏝️ Trip Island"
+      payload: '/select_trip_island'
+
+  utter_show_family_packages:
+  - text: "👨‍👩‍👧‍👦 Paket Family Gathering yang tersedia:"
+    buttons:
+    - title: "☀️ One Day"
+      payload: '/select_family_package'
+    - title: "🌅 Full Day Family"
+      payload: '/select_family_package'
+    - title: "🏨 Long Stay"
+      payload: '/select_family_package'
+
+  utter_show_meeting_packages:
+  - text: "🏢 Paket Meeting Room yang tersedia:"
+    buttons:
+    - title: "🕐 Half Day Meeting"
+      payload: '/select_meeting_package'
+    - title: "🕘 Full Day Meeting"
+      payload: '/select_meeting_package'
+
+  utter_hotel_list:
+  - text: "🏨 **Hotel yang Tersedia di Tanjung Lesung:**\n\n🏖️ Tanjung Lesung Beach Resort\n🏡 Kalicaa Villa\n🌊 Ladda Bay Village\n🏖️ Lalassa Beach Club (Container Inn)\n\nSetiap hotel memiliki karakteristik dan fasilitas yang unik! Mau tahu detail hotel mana? 😊"
+    buttons:
+    - title: "🏖️ Tanjung Lesung Beach Resort"
+      payload: '/select_hotel_tanjung_lesung'
+    - title: "🏡 Kalicaa Villa"
+      payload: '/select_hotel_kalicaa_villa'
+    - title: "🌊 Ladda Bay Village"
+      payload: '/select_hotel_ladda_bay'
+    - title: "🏖️ Lalassa Beach Club"
+      payload: '/select_hotel_lalassa_beach'
+
+  utter_hotel_facilities_tanjung_lesung:
+  - text: "🏖️ **Fasilitas Tanjung Lesung Beach Resort:**\n\n⛳ Salaka Golf Course\n🏊‍♂️ Public Swimming Pool\n🍽️ Pangrango Restaurant\n🏢 Meeting Room\n🎠 Taman Bermain Anak\n🌊 Akses Langsung ke Pantai\n\nHotel dengan fasilitas terlengkap untuk keluarga dan bisnis! 😊"
+
+  utter_hotel_facilities_kalicaa:
+  - text: "🏡 **Fasilitas Kalicaa Villa:**\n\n🏖️ Kalicaa Villa Private Beach\n🏊‍♂️ Private Pool (di villa tertentu)\n🍽️ Pangrango Restaurant\n🏢 Meeting Room\n🌴 Suasana Villa yang Eksklusif\n🚗 Private parking\n\nPerfect untuk gathering intimate dan acara special! ✨"
+
+  utter_hotel_facilities_ladda:
+  - text: "🌊 **Fasilitas Ladda Bay Village:**\n\n🏖️ Ladda Beach\n🍽️ D'Kolecer Restaurant\n🏛️ Mongolian Culture Center\n🚶‍♂️ Dekat dengan Lalassa Beach Club\n🌅 Pemandangan Teluk yang Menakjubkan\n🚗 Parking area\n\nNikmati suasana desa wisata yang autentik! 🌴"
+
+  utter_hotel_facilities_lalassa:
+  - text: "🏖️ **Fasilitas Lalassa Beach Club:**\n\n🏄‍♂️ Lalassa Beach dengan Berbagai Watersport\n⛺ Campsite Area\n🏢 Meeting Room\n🍽️ Candini Restaurant\n🕌 Musholla\n🎯 Aktivitas Outdoor yang Lengkap\n🚗 Parking area\n\nPerfect untuk adventure dan team building! 🌊"
+
+  utter_corporate_gathering:
+  - text: "🏢 **Corporate Gathering & Team Building:**\n\nYa, kami menyediakan paket lengkap untuk acara perusahaan!\n\n✅ Meeting room ber-AC\n✅ Catering & coffee break\n✅ Team building activities\n✅ Outbound equipment\n✅ Sound system\n✅ Dokumentasi\n\nPaket dapat disesuaikan dengan kebutuhan perusahaan Anda! 💼"
+
+  utter_gathering_price_inquiry:
+  - text: "💰 **Informasi Harga Gathering:**\n\nUntuk informasi detail harga paket gathering (family/corporate), silakan hubungi customer service kami untuk mendapatkan penawaran terbaik sesuai kebutuhan Anda.\n\n📞 Hotline: (021) 123-4567\n📱 WhatsApp: +62 812-3456-7890\n\nTim kami akan memberikan penawaran khusus! 😊"
+
+  utter_checkin_checkout:
+    - condition:
+        - type: slot
+          name: user_language
+          value: english
+      text: "🕐 **Check-in & Check-out Time:**\n\n✅ Check-in: From 2:00 PM\n✅ Check-out: Until 12:00 noon\n\nIs there anything else I can help you with? 😊"
+    
+    - text: "🕐 **Waktu Check-in & Check-out:**\n\n✅ Check-in: Mulai pukul 14.00\n✅ Check-out: Maksimal pukul 12.00 siang\n\nAda yang bisa saya bantu lagi? 😊"
+
+  utter_breakfast:
+    - condition:
+        - type: slot
+          name: user_language
+          value: english
+      text: "🍽️ **About Breakfast:**\n\nYes, breakfast is available for guests who book our 'room with breakfast' package.\n\nEnjoy various delicious menus at our restaurant! 😋"
+    
+    - text: "🍽️ **Tentang Sarapan:**\n\nYa, sarapan tersedia untuk tamu yang menginap dengan package 'room with breakfast' kami.\n\nNikmati berbagai menu lezat di restoran kami! 😋"
+
+  utter_children_fee:
+  - text: "👶 **Kebijakan Anak-anak:**\n\nAnak-anak di bawah usia tertentu gratis jika menginap bersama orang tua tanpa tempat tidur tambahan.\n\nUntuk info detail usia dan ketentuan, silakan hubungi: 📞 (021) 123-4567"
+
+  utter_airport_shuttle:
+  - text: "✈️ **Layanan Antar-jemput Bandara:**\n\nTerdapat layanan Damri yang beroperasi dari bandara Soekarno-Hatta ke Tanjung Lesung.\n\nUntuk jadwal dan info lebih lanjut, hubungi Damri: 📞 (021) 550-0322"
+
+  utter_wifi:
+    - condition:
+        - type: slot
+          name: user_language
+          value: english
+      text: "📶 **Hotel Wi-Fi:**\n\nYes, free Wi-Fi is available throughout the hotel area!\n\nEnjoy high-speed internet connection during your stay! 🌐"
+    
+    - text: "📶 **Wi-Fi Hotel:**\n\nYa, Wi-Fi gratis tersedia di seluruh area hotel!\n\nNikmati koneksi internet cepat selama menginap bersama kami! 🌐"
+
+  utter_meeting_facilities:
+  - text: "🏢 **Fasilitas Meeting Room:**\n\n✅ Proyektor & Layar\n✅ Whiteboard\n✅ Air mineral\n✅ Wi-Fi gratis\n✅ Sound system\n\nUntuk info lebih detail: 📞 (021) 123-4567"
+
+  utter_meeting_capacity:
+  - text: "Maaf, untuk informasi kapasitas ruang meeting yang spesifik, silakan hubungi hotline kami: 📞 (021) 123-4567\n\nAtau kunjungi halaman MICE di website kami untuk detail lengkap! 🏢"
+
+  utter_meeting_packages:
+  - text: "📋 **Paket Meeting:**\n\n✅ Half Day Meeting (dengan konsumsi)\n✅ Full Day Meeting (dengan konsumsi)\n\nPaket sudah termasuk fasilitas lengkap dan break time! ☕"
+
+  utter_urgent_booking:
+  - text: "⏰ **Reservasi Mendadak:**\n\nTergantung ketersediaan, sebaiknya reservasi dilakukan minimal 1 minggu sebelumnya.\n\nUntuk booking urgent, langsung hubungi: 📞 (021) 123-4567"
+
+  utter_room_layout:
+  - text: "🪑 **Layout Ruangan:**\n\nYa, tata letak ruang bisa disesuaikan dengan permintaan:\n• U-shape\n• Classroom\n• Theater\n• Boardroom\n\nUntuk arrangement khusus: 📞 (021) 123-4567"
+
+  utter_promos:
+    - condition:
+        - type: slot
+          name: user_language
+          value: english
+      text: "🎉 **Promotions & Room Packages:**\n\nYes, we regularly offer exciting promotions!\n\n💰 Room discounts up to 30%\n🎁 Free room upgrade\n📅 Early bird offers\n\nPlease check our website or contact customer service: 📞 (021) 123-4567"
+    
+    - text: "🎉 **Promo & Paket Kamar:**\n\nYa, kami secara berkala menawarkan promo menarik!\n\n💰 Diskon kamar hingga 30%\n🎁 Upgrade room gratis\n📅 Penawaran early bird\n\nSilakan cek website resmi atau hubungi customer service: 📞 (021) 123-4567"
+
+  utter_group_discount:
+  - text: "👥 **Diskon Grup/Korporat:**\n\nTersedia diskon khusus untuk pemesanan grup atau korporat, tergantung jumlah kamar yang dipesan.\n\nUntuk penawaran terbaik: 📞 (021) 123-4567"
+
+  utter_corporate_rate:
+  - text: "🏢 **Harga Korporat:**\n\nYa, kami menyediakan harga khusus untuk mitra perusahaan atau acara berkala.\n\nHubungi team corporate kami: 📞 (021) 123-4567"
+
+  utter_newsletter:
+  - text: "📱 **Follow Social Media Kami:**\n\nDapatkan update promo dan penawaran spesial terbaru!"
+    buttons:
+    - title: "📸 Instagram"
+      url: "https://instagram.com/tanjunglesung"
+    - title: "👥 Facebook"
+      url: "https://facebook.com/tanjunglesung"
+    - title: "🎵 TikTok"
+      url: "https://tiktok.com/@tanjunglesung"
+
+  utter_gathering_packages:
+  - text: "🎉 **Paket Family Gathering:**\n\nYa, tersedia paket lengkap meliputi:\n✅ Makanan & minuman\n✅ Ruang acara\n✅ Aktivitas outbound\n✅ Games & entertainment\n\nSemuanya dalam satu paket praktis! 🎊"
+
+  utter_gathering_facilities:
+  - text: "🏞️ **Fasilitas Family Gathering:**\n\n✅ Meeting room ber-AC\n✅ Taman yang asri\n✅ Area bermain anak\n✅ Kolam renang\n✅ Sound system\n✅ Peralatan outbound\n\nLengkap untuk acara keluarga yang berkesan! 👨‍👩‍👧‍👦"
+
+  utter_mc_services:
+  - text: "Maaf untuk saat ini TLbot belum bisa menjawab pertanyaan tentang MC atau event organizer nih 😅\n\nUntuk informasi lebih lanjut, silakan hubungi hotline kami: 📞 (021) 123-4567\n\nTim kami akan dengan senang hati membantu! 😊"
+
+  utter_beaches:
+  - text: "🏖️ **Pantai di Sekitar Tanjung Lesung:**\n\n🌊 Pantai Tanjung Lesung (pantai utama)\n🐢 Pantai Turtle Bay\n🌅 Pantai Sunset Beach\n🏄‍♂️ Pantai Badak\n🎣 Pantai Fishing Point\n\nSemua pantai mudah diakses dari hotel dan menawarkan pemandangan yang menakjubkan! 🌴"
+
+  utter_watersport_available:
+  - text: "🏄‍♂️ **Watersport di Tanjung Lesung:**\n\nYa, tersedia berbagai aktivitas watersport menarik!\n\nUntuk info lengkap dan reservasi, silakan kunjungi halaman activities di website kami."
+    buttons:
+    - title: "🌐 Lihat Activities"
+      url: "https://tanjunglesung.com/activities"
+    - title: "📞 Hubungi Hotline"
+      payload: "/more_details"
+
+  utter_watersport_types:
+  - text: "🌊 **Jenis Watersport Tersedia:**\n\n🍌 Banana Boat\n🏄‍♂️ Jet Ski\n🤿 Snorkeling\n🚤 Speed Boat\n🎣 Fishing Trip\n🏊‍♂️ Swimming\n🛟 Donut Boat\n\nSemua aktivitas dipandu oleh instructor berpengalaman!"
+
+  utter_watersport_price:
+  - text: "💰 **Harga Watersport:**\n\nHarga bervariasi tergantung jenis aktivitas dan durasi.\n\nUntuk info harga terbaru dan paket promo, silakan hubungi: 📞 (021) 123-4567"
+
+  utter_reservation_tutorial:
+  - text: "📋 **Tutorial Reservasi Kamar:**\n\n1️⃣ Klik button 'Book Now' di homepage website\n2️⃣ Isi form booking:\n   • Pilih hotel\n   • Check-in & check-out date\n   • Total guests\n   • Promo code (jika ada)\n3️⃣ Klik 'Check Availability'\n4️⃣ Pilih tipe kamar yang sesuai\n5️⃣ Klik 'Select Room'\n6️⃣ Pilih room package & addon\n7️⃣ Isi data tamu\n8️⃣ Lakukan pembayaran\n\n✅ Reservasi berhasil! Selamat berlibur! 😊"
+
+  utter_trip_options:
+  - text: "🏝️ **Pilihan Trip di Tanjung Lesung:**\n\n🌊 Island Hopping (3 pulau)\n🐢 Turtle Conservation Tour\n🌅 Sunset Cruise\n🎣 Fishing Trip\n🏛️ Cultural Village Tour\n🌿 Mangrove Exploration\n🏔️ Krakatau Tour\n\nSetiap trip dilengkapi guide profesional dan fasilitas lengkap!"
+
+  utter_default:
+    - condition:
+        - type: slot
+          name: user_language
+          value: english
+      text: "Sorry, I couldn't understand that. Could you please rephrase your question? For immediate assistance, please call: 📞 (021) 123-4567"
+    
+    - text: "Maaf, saya tidak mengerti pertanyaan Anda. Bisa tolong diulangi? Untuk bantuan langsung, silakan hubungi: 📞 (021) 123-4567"
+
+actions:
+  - action_detect_language
+  - action_show_hotel_details
+  - action_show_hotel_facilities
+  - action_show_discount_flyer
+  - action_redirect_to_watersport
+  - action_show_trip_options
+  - action_redirect_to_mice_page
+  - action_set_gathering_context
+  - action_handle_gathering_price_followup
+  - action_select_room_type
+  - action_filter_by_budget
+  - action_show_all_kalicaa_rooms
+  - action_show_family_package_details
+  - action_show_meeting_package_details
+  - action_show_corporate_gathering_details
+  - action_contact_hotline
+  - action_call_hotline
+  - action_redirect_to_reservation
+  - action_back_to_menu
+  - action_filter_kalicaa_pool
+  - action_show_location_info
+  - action_handle_complaint
+  - action_handle_user_frustration

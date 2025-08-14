@@ -1,0 +1,28 @@
+[
+  {
+    "tag_name": "entity",
+    "ids_to_tags": {
+      "1": "B-budget_range",
+      "2": "I-budget_range",
+      "3": "L-budget_range",
+      "4": "U-budget_range",
+      "5": "B-room_type",
+      "6": "I-room_type",
+      "7": "L-room_type",
+      "8": "U-room_type",
+      "0": "O"
+    },
+    "tags_to_ids": {
+      "B-budget_range": 1,
+      "I-budget_range": 2,
+      "L-budget_range": 3,
+      "U-budget_range": 4,
+      "B-room_type": 5,
+      "I-room_type": 6,
+      "L-room_type": 7,
+      "U-room_type": 8,
+      "O": 0
+    },
+    "num_tags": 9
+  }
+]

@@ -1,0 +1,474 @@
+[
+  {
+    "text": "hey there",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "ask_gathering_price",
+      "confidence": 0.20953071117401123
+    }
+  },
+  {
+    "text": "place to stay",
+    "intent": "ask_hotel_info",
+    "intent_prediction": {
+      "name": "select_family_package",
+      "confidence": 0.6170151829719543
+    }
+  },
+  {
+    "text": "what hotels are available",
+    "intent": "ask_hotel_info",
+    "intent_prediction": {
+      "name": "bot_challenge",
+      "confidence": 0.12258519977331161
+    }
+  },
+  {
+    "text": "what hotels are available in tanjung lesung?",
+    "intent": "ask_hotel_list",
+    "intent_prediction": {
+      "name": "ask_hotel_facilities",
+      "confidence": 0.10679544508457184
+    }
+  },
+  {
+    "text": "what hotels are available?",
+    "intent": "ask_hotel_list",
+    "intent_prediction": {
+      "name": "bot_challenge",
+      "confidence": 0.12258519977331161
+    }
+  },
+  {
+    "text": "list of hotels in tanjung lesung.",
+    "intent": "ask_hotel_list",
+    "intent_prediction": {
+      "name": "select_hotel_tanjung_lesung",
+      "confidence": 0.16919782757759094
+    }
+  },
+  {
+    "text": "available hotel options.",
+    "intent": "ask_hotel_list",
+    "intent_prediction": {
+      "name": "ask_hotel_info",
+      "confidence": 0.49285516142845154
+    }
+  },
+  {
+    "text": "which hotels can you choose?",
+    "intent": "ask_hotel_list",
+    "intent_prediction": {
+      "name": "ask_transportation",
+      "confidence": 0.06748601794242859
+    }
+  },
+  {
+    "text": "dimana lokasi villa kalicaa?",
+    "intent": "ask_hotel_facilities",
+    "intent_prediction": {
+      "name": "ask_location",
+      "confidence": 0.8345912098884583
+    }
+  },
+  {
+    "text": "what facilities are available?",
+    "intent": "ask_hotel_facilities",
+    "intent_prediction": {
+      "name": "bot_challenge",
+      "confidence": 0.24095402657985687
+    }
+  },
+  {
+    "text": "tanjung lesung facilities",
+    "intent": "ask_hotel_facilities",
+    "intent_prediction": {
+      "name": "ask_specific_facilities",
+      "confidence": 0.19480200111865997
+    }
+  },
+  {
+    "text": "kalicaa villa facilities",
+    "intent": "ask_hotel_facilities",
+    "intent_prediction": {
+      "name": "select_hotel_kalicaa_villa",
+      "confidence": 0.31692928075790405
+    }
+  },
+  {
+    "text": "ladda bay facilities",
+    "intent": "ask_hotel_facilities",
+    "intent_prediction": {
+      "name": "select_hotel_ladda_bay",
+      "confidence": 0.4311113953590393
+    }
+  },
+  {
+    "text": "lalassa beach facilities",
+    "intent": "ask_hotel_facilities",
+    "intent_prediction": {
+      "name": "select_hotel_lalassa_beach",
+      "confidence": 0.46009936928749084
+    }
+  },
+  {
+    "text": "i'm asking about the facilities at tanjung lesung beach hotel?",
+    "intent": "ask_hotel_facilities",
+    "intent_prediction": {
+      "name": "ask_location",
+      "confidence": 0.3151929974555969
+    }
+  },
+  {
+    "text": "what about the facilities at lalassa beach club?",
+    "intent": "ask_hotel_facilities",
+    "intent_prediction": {
+      "name": "select_hotel_lalassa_beach",
+      "confidence": 0.28828272223472595
+    }
+  },
+  {
+    "text": "where is the kalicaa villa located?",
+    "intent": "ask_hotel_facilities",
+    "intent_prediction": {
+      "name": "select_hotel_kalicaa_villa",
+      "confidence": 0.765770673751831
+    }
+  },
+  {
+    "text": "tanjung lesung facilities",
+    "intent": "ask_hotel_facilities",
+    "intent_prediction": {
+      "name": "ask_specific_facilities",
+      "confidence": 0.19480200111865997
+    }
+  },
+  {
+    "text": "kalicaa amenities",
+    "intent": "ask_hotel_facilities",
+    "intent_prediction": {
+      "name": "select_hotel_kalicaa_villa",
+      "confidence": 0.6152238249778748
+    }
+  },
+  {
+    "text": "choose hotel",
+    "intent": "select_hotel",
+    "intent_prediction": {
+      "name": "ask_hotel_info",
+      "confidence": 0.6787074208259583
+    }
+  },
+  {
+    "text": "i want to choose hotel",
+    "intent": "select_hotel",
+    "intent_prediction": {
+      "name": "ask_hotel_info",
+      "confidence": 0.1753818690776825
+    }
+  },
+  {
+    "text": "i want to see hotel",
+    "intent": "select_hotel",
+    "intent_prediction": {
+      "name": "ask_hotel_info",
+      "confidence": 0.14871107041835785
+    }
+  },
+  {
+    "text": "this hotel",
+    "intent": "select_hotel",
+    "intent_prediction": {
+      "name": "ask_hotel_info",
+      "confidence": 0.4271802306175232
+    }
+  },
+  {
+    "text": "any discounts",
+    "intent": "ask_promos",
+    "intent_prediction": {
+      "name": "select_discount_room",
+      "confidence": 0.5503475666046143
+    }
+  },
+  {
+    "text": "current offers",
+    "intent": "ask_promos",
+    "intent_prediction": {
+      "name": "ask_offerings",
+      "confidence": 0.7863560914993286
+    }
+  },
+  {
+    "text": "special deals",
+    "intent": "ask_promos",
+    "intent_prediction": {
+      "name": "ask_offerings",
+      "confidence": 0.6841067671775818
+    }
+  },
+  {
+    "text": "discount available",
+    "intent": "ask_promos",
+    "intent_prediction": {
+      "name": "select_discount_room",
+      "confidence": 0.6142813563346863
+    }
+  },
+  {
+    "text": "any deals today",
+    "intent": "ask_promos",
+    "intent_prediction": {
+      "name": "select_family_package",
+      "confidence": 0.3573615550994873
+    }
+  },
+  {
+    "text": "paket gathering keluarga",
+    "intent": "ask_family_gathering",
+    "intent_prediction": {
+      "name": "ask_gathering_price",
+      "confidence": 0.3647427260875702
+    }
+  },
+  {
+    "text": "meeting space",
+    "intent": "ask_meeting_room",
+    "intent_prediction": {
+      "name": "ask_meeting_packages",
+      "confidence": 0.43820714950561523
+    }
+  },
+  {
+    "text": "boardroom",
+    "intent": "ask_meeting_room",
+    "intent_prediction": {
+      "name": "ask_meeting_packages",
+      "confidence": 0.09558337181806564
+    }
+  },
+  {
+    "text": "choose by price",
+    "intent": "filter_by_budget",
+    "intent_prediction": {
+      "name": "ask_airport_shuttle",
+      "confidence": 0.09776144474744797
+    }
+  },
+  {
+    "text": "look for something cheap",
+    "intent": "filter_by_budget",
+    "intent_prediction": {
+      "name": "select_hotel_kalicaa_villa",
+      "confidence": 0.13043354451656342
+    }
+  },
+  {
+    "text": "the most expensive",
+    "intent": "filter_by_budget",
+    "intent_prediction": {
+      "name": "ask_transportation",
+      "confidence": 0.1348223239183426
+    }
+  },
+  {
+    "text": "View all Kalicaa villas",
+    "intent": "show_all_kalicaa_rooms",
+    "intent_prediction": {
+      "name": "select_hotel_kalicaa_villa",
+      "confidence": 0.5636163949966431
+    }
+  },
+  {
+    "text": "All Kalicaa villa options",
+    "intent": "show_all_kalicaa_rooms",
+    "intent_prediction": {
+      "name": "select_hotel_kalicaa_villa",
+      "confidence": 0.5605489015579224
+    }
+  },
+  {
+    "text": "Complete list of Kalicaa villas",
+    "intent": "show_all_kalicaa_rooms",
+    "intent_prediction": {
+      "name": "select_hotel_kalicaa_villa",
+      "confidence": 0.437562495470047
+    }
+  },
+  {
+    "text": "see all options",
+    "intent": "show_all_rooms",
+    "intent_prediction": {
+      "name": "help_faq",
+      "confidence": 0.1361495703458786
+    }
+  },
+  {
+    "text": "start again",
+    "intent": "back_to_menu",
+    "intent_prediction": {
+      "name": "select_family_package",
+      "confidence": 0.11569232493638992
+    }
+  },
+  {
+    "text": "more explanation",
+    "intent": "more_details",
+    "intent_prediction": {
+      "name": "complaint_room_issue",
+      "confidence": 0.09763175994157791
+    }
+  },
+  {
+    "text": "where is the hotel",
+    "intent": "ask_location",
+    "intent_prediction": {
+      "name": "select_hotel",
+      "confidence": 0.07268990576267242
+    }
+  },
+  {
+    "text": "hotel location",
+    "intent": "ask_location",
+    "intent_prediction": {
+      "name": "ask_hotel_info",
+      "confidence": 0.5205345749855042
+    }
+  },
+  {
+    "text": "address of tanjung lesung",
+    "intent": "ask_location",
+    "intent_prediction": {
+      "name": "select_hotel_tanjung_lesung",
+      "confidence": 0.40032777190208435
+    }
+  },
+  {
+    "text": "where is it located",
+    "intent": "ask_location",
+    "intent_prediction": {
+      "name": "back_to_menu",
+      "confidence": 0.05964801833033562
+    }
+  },
+  {
+    "text": "hotel address",
+    "intent": "ask_location",
+    "intent_prediction": {
+      "name": "ask_hotel_info",
+      "confidence": 0.5176010131835938
+    }
+  },
+  {
+    "text": "location of kalicaa villa",
+    "intent": "ask_location",
+    "intent_prediction": {
+      "name": "select_hotel_kalicaa_villa",
+      "confidence": 0.743567168712616
+    }
+  },
+  {
+    "text": "wifi not working",
+    "intent": "complaint_room_issue",
+    "intent_prediction": {
+      "name": "ask_wifi",
+      "confidence": 0.7629462480545044
+    }
+  },
+  {
+    "text": "lights are off",
+    "intent": "complaint_room_issue",
+    "intent_prediction": {
+      "name": "ask_offerings",
+      "confidence": 0.38542139530181885
+    }
+  },
+  {
+    "text": "no water",
+    "intent": "complaint_room_issue",
+    "intent_prediction": {
+      "name": "select_water_sport",
+      "confidence": 0.4175412654876709
+    }
+  },
+  {
+    "text": "wifi rusak",
+    "intent": "complaint_room_issue",
+    "intent_prediction": {
+      "name": "ask_wifi",
+      "confidence": 0.469009131193161
+    }
+  },
+  {
+    "text": "wifi is broken",
+    "intent": "complaint_room_issue",
+    "intent_prediction": {
+      "name": "ask_wifi",
+      "confidence": 0.6904691457748413
+    }
+  },
+  {
+    "text": "problem with water",
+    "intent": "complaint_room_issue",
+    "intent_prediction": {
+      "name": "select_water_sport",
+      "confidence": 0.5011473298072815
+    }
+  },
+  {
+    "text": "fasilitas lalassa beach club",
+    "intent": "ask_specific_facilities",
+    "intent_prediction": {
+      "name": "ask_hotel_facilities",
+      "confidence": 0.5349680185317993
+    }
+  },
+  {
+    "text": "fasilitas di kalicaa",
+    "intent": "ask_specific_facilities",
+    "intent_prediction": {
+      "name": "ask_hotel_facilities",
+      "confidence": 0.4913618564605713
+    }
+  },
+  {
+    "text": "how to get there",
+    "intent": "ask_transportation",
+    "intent_prediction": {
+      "name": "ask_gathering_price",
+      "confidence": 0.10977602750062943
+    }
+  },
+  {
+    "text": "antar jemput bandara",
+    "intent": "ask_transportation",
+    "intent_prediction": {
+      "name": "ask_airport_shuttle",
+      "confidence": 0.8496708273887634
+    }
+  },
+  {
+    "text": "reserve room",
+    "intent": "book_now",
+    "intent_prediction": {
+      "name": "ask_meeting_room",
+      "confidence": 0.11160700023174286
+    }
+  },
+  {
+    "text": "morning meal",
+    "intent": "ask_breakfast",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.7191466689109802
+    }
+  },
+  {
+    "text": "ada trip island",
+    "intent": "ask_trip_options",
+    "intent_prediction": {
+      "name": "select_trip_island",
+      "confidence": 0.400417298078537
+    }
+  }
+]

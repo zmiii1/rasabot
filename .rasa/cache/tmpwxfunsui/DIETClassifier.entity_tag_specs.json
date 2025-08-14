@@ -1,0 +1,20 @@
+[
+  {
+    "tag_name": "entity",
+    "ids_to_tags": {
+      "1": "B-accommodation_type",
+      "2": "I-accommodation_type",
+      "3": "L-accommodation_type",
+      "4": "U-accommodation_type",
+      "0": "O"
+    },
+    "tags_to_ids": {
+      "B-accommodation_type": 1,
+      "I-accommodation_type": 2,
+      "L-accommodation_type": 3,
+      "U-accommodation_type": 4,
+      "O": 0
+    },
+    "num_tags": 5
+  }
+]

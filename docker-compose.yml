@@ -1,0 +1,58 @@
+services:
+  rasa-server:
+    image: rasa/rasa:3.6.0-full
+    ports:
+      - "5005:5005"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: run --enable-api --cors "*" --debug
+    depends_on:
+      - rasa-actions
+    environment:
+      - RASA_TELEMETRY_ENABLED=false
+
+  rasa-actions:
+    image: rasa/rasa:3.6.0-full
+    ports:
+      - "5055:5055"
+    volumes:
+      - ./actions:/app/actions
+      - ./:/app
+    working_dir: /app
+    command: run actions --debug
+    environment:
+      - RASA_TELEMETRY_ENABLED=false
+
+  rasa-train:
+    image: rasa/rasa:3.6.0-full
+    profiles: ["manual"]  
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: train
+
+  rasa-shell:
+    image: rasa/rasa:3.6.0-full
+    profiles: ["manual"]  
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: shell
+    stdin_open: true
+    tty: true
+
+  rasa-validate:
+    image: rasa/rasa:3.6.0-full
+    profiles: ["manual"]  
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: data validate
+    
+  rasa-test:
+    image: rasa/rasa:3.6.0-full
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: test nlu --out results/ --config config.yml

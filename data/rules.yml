@@ -1,0 +1,358 @@
+version: "3.1"
+
+rules:
+# Basic greetings and navigation
+- rule: Auto greet when conversation starts
+  conversation_start: true
+  steps:
+  - action: utter_greet
+
+- rule: Greet user when explicitly greeted
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- rule: Say goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- rule: Thanks
+  steps:
+  - intent: thanks
+  - action: utter_goodbye
+
+- rule: Bot challenge
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot
+
+- rule: Back to menu
+  steps:
+  - intent: back_to_menu
+  - action: action_back_to_menu
+
+# Hotel-related rules
+- rule: Show hotels
+  steps:
+  - intent: ask_hotel_info
+  - action: utter_show_hotels
+
+- rule: Show hotel list
+  steps:
+  - intent: ask_hotel_list
+  - action: utter_hotel_list
+
+- rule: Show hotel facilities
+  steps:
+  - intent: ask_hotel_facilities
+  - action: action_show_hotel_facilities
+
+# Specific hotel selection rules
+- rule: Select Tanjung Lesung Beach Resort
+  steps:
+  - intent: select_hotel_tanjung_lesung
+  - action: action_show_hotel_details
+
+- rule: Select Kalicaa Villa
+  steps:
+  - intent: select_hotel_kalicaa_villa
+  - action: action_show_hotel_details
+
+- rule: Select Ladda Bay Village
+  steps:
+  - intent: select_hotel_ladda_bay
+  - action: action_show_hotel_details
+
+- rule: Select Lalassa Beach Club
+  steps:
+  - intent: select_hotel_lalassa_beach
+  - action: action_show_hotel_details
+
+# Generic hotel selection (fallback)
+- rule: Select hotel details
+  steps:
+  - intent: select_hotel
+  - action: action_show_hotel_details
+
+# Room and budget-related rules
+- rule: Select room type
+  steps:
+  - intent: select_room_type
+  - action: action_select_room_type
+
+- rule: Filter by budget
+  steps:
+  - intent: filter_by_budget
+  - action: action_filter_by_budget
+
+- rule: Show all Kalicaa rooms
+  steps:
+  - intent: show_all_rooms
+  - action: action_show_all_kalicaa_rooms
+
+# NEW RULE: Filter Kalicaa by Pool
+- rule: Filter Kalicaa by Pool
+  steps:
+  - intent: filter_kalicaa_pool
+  - action: action_filter_kalicaa_pool
+
+# Offering-related rules
+- rule: Show offerings
+  steps:
+  - intent: ask_offerings
+  - action: utter_show_offerings
+
+- rule: Show promos
+  steps:
+  - intent: ask_promos
+  - action: utter_promos
+
+- rule: Select discount room
+  steps:
+  - intent: select_discount_room
+  - action: action_show_discount_flyer
+
+- rule: Select water sport
+  steps:
+  - intent: select_water_sport
+  - action: action_redirect_to_watersport
+
+- rule: Select trip island
+  steps:
+  - intent: select_trip_island
+  - action: action_show_trip_options
+
+# Family gathering rules
+- rule: Show family packages
+  steps:
+  - intent: ask_family_gathering
+  - action: utter_show_family_packages
+
+- rule: Select family package details
+  steps:
+  - intent: select_family_package
+  - action: action_show_family_package_details
+
+- rule: Answer gathering packages
+  steps:
+  - intent: ask_gathering_packages
+  - action: utter_gathering_packages
+
+- rule: Answer gathering price
+  steps:
+  - intent: ask_gathering_price
+  - action: utter_gathering_price_inquiry
+
+- rule: Answer gathering facilities
+  steps:
+  - intent: ask_gathering_facilities
+  - action: utter_gathering_facilities
+
+# Corporate gathering rules
+- rule: Show corporate gathering
+  steps:
+  - intent: ask_corporate_gathering
+  - action: action_show_corporate_gathering_details
+
+# Meeting room rules
+- rule: Show meeting packages
+  steps:
+  - intent: ask_meeting_room
+  - action: utter_show_meeting_packages
+
+- rule: Select meeting package details
+  steps:
+  - intent: select_meeting_package
+  - action: action_show_meeting_package_details
+
+- rule: Answer meeting facilities
+  steps:
+  - intent: ask_meeting_facilities
+  - action: utter_meeting_facilities
+
+- rule: Answer meeting capacity
+  steps:
+  - intent: ask_meeting_capacity
+  - action: utter_meeting_capacity
+
+- rule: Answer meeting packages
+  steps:
+  - intent: ask_meeting_packages
+  - action: utter_meeting_packages
+
+# Location and Distance
+- rule: Show location information
+  steps:
+  - intent: ask_location
+  - action: action_show_location_info
+
+- rule: Show distance from airport
+  steps:
+  - intent: ask_distance_from_airport
+  - action: action_show_location_info
+
+# Complaint and Frustration Handling
+- rule: Handle room complaints
+  steps:
+  - intent: complaint_room_issue
+  - action: action_handle_complaint
+
+- rule: Handle user frustration
+  steps:
+  - intent: user_frustration
+  - action: action_handle_user_frustration
+
+# Specific facilities
+- rule: Show specific facilities
+  steps:
+  - intent: ask_specific_facilities
+  - action: action_show_hotel_facilities
+
+# Transportation info
+- rule: Show transportation info
+  steps:
+  - intent: ask_transportation
+  - action: action_show_location_info
+
+# FAQ Rules
+- rule: Answer check-in checkout
+  steps:
+  - intent: ask_checkin_checkout
+  - action: utter_checkin_checkout
+
+- rule: Answer breakfast
+  steps:
+  - intent: ask_breakfast
+  - action: utter_breakfast
+
+- rule: Answer children fee
+  steps:
+  - intent: ask_children_fee
+  - action: utter_children_fee
+
+- rule: Answer airport shuttle
+  steps:
+  - intent: ask_airport_shuttle
+  - action: utter_airport_shuttle
+
+- rule: Answer wifi
+  steps:
+  - intent: ask_wifi
+  - action: utter_wifi
+
+- rule: Answer urgent booking
+  steps:
+  - intent: ask_urgent_booking
+  - action: utter_urgent_booking
+
+- rule: Answer room layout
+  steps:
+  - intent: ask_room_layout
+  - action: utter_room_layout
+
+- rule: Answer group discount
+  steps:
+  - intent: ask_group_discount
+  - action: utter_group_discount
+
+- rule: Answer corporate rate
+  steps:
+  - intent: ask_corporate_rate
+  - action: utter_corporate_rate
+
+- rule: Answer newsletter
+  steps:
+  - intent: ask_newsletter
+  - action: utter_newsletter
+
+- rule: Answer MC services
+  steps:
+  - intent: ask_mc_services
+  - action: utter_mc_services
+
+# Beach and watersport rules
+- rule: Answer beaches
+  steps:
+  - intent: ask_beaches
+  - action: utter_beaches
+
+- rule: Answer watersport available
+  steps:
+  - intent: ask_watersport_available
+  - action: utter_watersport_available
+
+- rule: Answer watersport types
+  steps:
+  - intent: ask_watersport_types
+  - action: utter_watersport_types
+
+- rule: Answer watersport price
+  steps:
+  - intent: ask_watersport_price
+  - action: utter_watersport_price
+
+- rule: Answer reservation tutorial
+  steps:
+  - intent: ask_reservation_tutorial
+  - action: utter_reservation_tutorial
+
+- rule: Answer trip options
+  steps:
+  - intent: ask_trip_options
+  - action: utter_trip_options
+
+# Contact and booking rules
+- rule: Contact hotline - call_hotline intent
+  steps:
+  - intent: call_hotline
+  - action: action_call_hotline
+
+- rule: Contact hotline - more_details intent
+  steps:
+  - intent: more_details
+  - action: action_contact_hotline
+
+- rule: Book now
+  steps:
+  - intent: book_now
+  - action: action_redirect_to_reservation
+
+# Fallback rule
+- rule: Handle out of scope
+  steps:
+  - intent: out_of_scope
+  - action: utter_default
+
+# Direct hotel facilities rules (with slot conditions)
+- rule: Show Tanjung Lesung facilities
+  condition:
+  - slot_was_set:
+    - selected_hotel: tanjung_lesung
+  steps:
+  - intent: ask_hotel_facilities
+  - action: utter_hotel_facilities_tanjung_lesung
+
+- rule: Show Kalicaa facilities  
+  condition:
+  - slot_was_set:
+    - selected_hotel: kalicaa_villa
+  steps:
+  - intent: ask_hotel_facilities
+  - action: utter_hotel_facilities_kalicaa
+
+- rule: Show Ladda facilities
+  condition:
+  - slot_was_set:
+    - selected_hotel: ladda_bay
+  steps:
+  - intent: ask_hotel_facilities
+  - action: utter_hotel_facilities_ladda
+
+- rule: Show Lalassa facilities
+  condition:
+  - slot_was_set:
+    - selected_hotel: lalassa_beach
+  steps:
+  - intent: ask_hotel_facilities
+  - action: utter_hotel_facilities_lalassa

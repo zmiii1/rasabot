@@ -1,0 +1,19 @@
+[
+  {
+    "text": "tanjung lesung dimana",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "location_type",
+        "start": 0,
+        "end": 14,
+        "confidence_entity": 0.8125941753387451,
+        "value": "tanjung lesung",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "rule_only_slots": [
+    "selected_hotel"
+  ],
+  "rule_only_loops": []
+}

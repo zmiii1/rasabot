@@ -1,0 +1,315 @@
+# data/stories.yml - Fixed version without conflicts with rules
+version: "3.1"
+
+stories:
+# Basic greeting flows
+- story: hotel selection flow
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_hotel_info
+  - action: utter_show_hotels
+  - intent: select_hotel_tanjung_lesung
+  - action: action_show_hotel_details
+  - intent: book_now
+  - action: action_redirect_to_reservation
+
+- story: hotel list inquiry
+  steps:
+  - intent: ask_hotel_list
+  - action: utter_hotel_list
+  - intent: select_hotel_kalicaa_villa
+  - action: action_show_hotel_details
+
+- story: hotel facilities inquiry
+  steps:
+  - intent: ask_hotel_facilities
+  - action: action_show_hotel_facilities
+
+# Offering flows
+- story: ask offerings direct
+  steps:
+  - intent: ask_offerings
+  - action: utter_show_offerings
+
+- story: discount room flow
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_offerings
+  - action: utter_show_offerings
+  - intent: select_discount_room
+  - action: action_show_discount_flyer
+
+- story: water sport flow
+  steps:
+  - intent: ask_offerings
+  - action: utter_show_offerings
+  - intent: select_water_sport
+  - action: action_redirect_to_watersport
+
+- story: trip island flow
+  steps:
+  - intent: ask_offerings
+  - action: utter_show_offerings
+  - intent: select_trip_island
+  - action: action_show_trip_options
+  - intent: more_details
+  - action: action_contact_hotline
+
+# Promo inquiries - Fixed flow for "ada promo apa?"
+- story: direct promo inquiry
+  steps:
+  - intent: ask_promos
+  - action: utter_promos
+
+- story: promo from offerings
+  steps:
+  - intent: ask_offerings
+  - action: utter_show_offerings
+  - intent: ask_promos
+  - action: utter_promos
+
+- story: promo to discount room
+  steps:
+  - intent: ask_promos
+  - action: utter_promos
+  - intent: select_discount_room
+  - action: action_show_discount_flyer
+
+# Family gathering flows - FIXED: Use same actions as rules
+- story: family gathering with details
+  steps:
+  - intent: ask_family_gathering
+  - action: utter_show_family_packages
+  - intent: select_family_package
+  - action: action_show_family_package_details
+
+- story: family gathering packages inquiry
+  steps:
+  - intent: ask_gathering_packages
+  - action: utter_gathering_packages
+
+- story: family gathering price inquiry
+  steps:
+  - intent: ask_family_gathering
+  - action: utter_show_family_packages
+  - intent: ask_gathering_price
+  - action: utter_gathering_price_inquiry
+
+# Corporate gathering flows - FIXED: Use same actions as rules
+- story: corporate gathering detailed flow
+  steps:
+  - intent: ask_corporate_gathering
+  - action: action_show_corporate_gathering_details
+
+- story: corporate gathering with price
+  steps:
+  - intent: ask_corporate_gathering
+  - action: action_show_corporate_gathering_details
+  - intent: ask_gathering_price
+  - action: utter_gathering_price_inquiry
+
+- story: gathering with price followup
+  steps:
+  - intent: ask_gathering_packages
+  - action: utter_gathering_packages
+  - intent: ask_gathering_price
+  - action: utter_gathering_price_inquiry
+
+# Meeting room flows - FIXED: Use same actions as rules
+- story: meeting room with details
+  steps:
+  - intent: ask_meeting_room
+  - action: utter_show_meeting_packages
+  - intent: select_meeting_package
+  - action: action_show_meeting_package_details
+
+- story: meeting room direct inquiry
+  steps:
+  - intent: ask_meeting_room
+  - action: utter_show_meeting_packages
+
+# FAQ conversations
+- story: FAQ conversation
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_checkin_checkout
+  - action: utter_checkin_checkout
+  - intent: ask_wifi
+  - action: utter_wifi
+  - intent: thanks
+  - action: utter_goodbye
+
+- story: beaches and watersport inquiry
+  steps:
+  - intent: ask_beaches
+  - action: utter_beaches
+  - intent: ask_watersport_types
+  - action: utter_watersport_types
+  - intent: ask_watersport_price
+  - action: utter_watersport_price
+
+# Complex gathering price conversations
+- story: gathering price context conversation
+  steps:
+  - intent: ask_family_gathering
+  - action: utter_show_family_packages
+  - intent: ask_promos
+  - action: utter_promos
+  - intent: ask_gathering_price
+  - action: utter_gathering_price_inquiry
+
+- story: corporate gathering detailed inquiry
+  steps:
+  - intent: ask_corporate_gathering
+  - action: action_show_corporate_gathering_details
+  - intent: ask_gathering_facilities
+  - action: utter_gathering_facilities
+  - intent: ask_gathering_price
+  - action: utter_gathering_price_inquiry
+
+- story: hotel facilities specific inquiry
+  steps:
+  - intent: ask_hotel_facilities
+  - action: action_show_hotel_facilities
+  - intent: select_hotel_tanjung_lesung
+  - action: action_show_hotel_details
+
+- story: promo to gathering price clarification
+  steps:
+  - intent: ask_promos
+  - action: utter_promos
+  - intent: ask_gathering_price
+  - action: utter_gathering_price_inquiry
+
+# Hotline and contact flows - Fixed for "hubungi hotline"
+- story: direct hotline request
+  steps:
+  - intent: call_hotline
+  - action: action_call_hotline
+
+- story: more details request
+  steps:
+  - intent: more_details
+  - action: action_contact_hotline
+
+- story: hotline from any context
+  steps:
+  - intent: call_hotline
+  - action: action_call_hotline
+
+# Room selection flows
+- story: room type selection
+  steps:
+  - intent: select_hotel_kalicaa_villa
+  - action: action_show_hotel_details
+  - intent: select_room_type
+  - action: action_select_room_type
+
+- story: budget filtering
+  steps:
+  - intent: select_hotel_kalicaa_villa
+  - action: action_show_hotel_details
+  - intent: filter_by_budget
+  - action: action_filter_by_budget
+
+- story: show all kalicaa rooms
+  steps:
+  - intent: select_hotel_kalicaa_villa
+  - action: action_show_hotel_details
+  - intent: show_all_rooms
+  - action: action_show_all_kalicaa_rooms
+
+# Navigation flows
+- story: back to menu
+  steps:
+  - intent: back_to_menu
+  - action: action_back_to_menu
+
+# Booking flows
+- story: booking flow
+  steps:
+  - intent: book_now
+  - action: action_redirect_to_reservation
+
+# Thanks and goodbye
+- story: simple thanks
+  steps:
+  - intent: thanks
+  - action: utter_goodbye
+
+# Default fallback
+- story: out of scope
+  steps:
+  - intent: out_of_scope
+  - action: utter_default
+
+# Complete hotel flow stories
+- story: complete tanjung lesung flow
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_hotel_info
+  - action: utter_show_hotels
+  - intent: select_hotel_tanjung_lesung
+  - action: action_show_hotel_details
+  - intent: select_room_type
+  - action: action_select_room_type
+  - intent: book_now
+  - action: action_redirect_to_reservation
+
+- story: complete kalicaa villa flow
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_hotel_info
+  - action: utter_show_hotels
+  - intent: select_hotel_kalicaa_villa
+  - action: action_show_hotel_details
+  - intent: filter_by_budget
+  - action: action_filter_by_budget
+  - intent: select_room_type
+  - action: action_select_room_type
+  - intent: call_hotline
+  - action: action_call_hotline
+
+# Complete offering flows
+- story: complete discount flow
+  steps:
+  - intent: ask_offerings
+  - action: utter_show_offerings
+  - intent: select_discount_room
+  - action: action_show_discount_flyer
+  - intent: book_now
+  - action: action_redirect_to_reservation
+
+- story: complete watersport flow
+  steps:
+  - intent: ask_offerings
+  - action: utter_show_offerings
+  - intent: select_water_sport
+  - action: action_redirect_to_watersport
+  - intent: call_hotline
+  - action: action_call_hotline
+
+# Complete family gathering flows
+- story: complete family gathering flow
+  steps:
+  - intent: ask_family_gathering
+  - action: utter_show_family_packages
+  - intent: select_family_package
+  - action: action_show_family_package_details
+  - intent: call_hotline
+  - action: action_call_hotline
+
+# Complete meeting room flows
+- story: complete meeting room flow
+  steps:
+  - intent: ask_meeting_room
+  - action: utter_show_meeting_packages
+  - intent: select_meeting_package
+  - action: action_show_meeting_package_details
+  - intent: call_hotline
+  - action: action_call_hotline

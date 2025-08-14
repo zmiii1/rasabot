@@ -1,0 +1,742 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - halo
+    - hai
+    - selamat pagi
+    - selamat siang
+    - selamat malam
+    - hi
+    - hello
+    - good morning
+    - good afternoon
+    - good evening
+    - hey there
+    - hello
+    - assalamualaikum
+    - good morning
+    - selamat datang
+    - helo
+
+
+- intent: goodbye
+  examples: |
+    - sampai jumpa
+    - bye
+    - goodbye
+    - selesai
+    - sudah cukup
+    - wassalam
+    - terima kasih
+    - thanks
+    - sudah
+
+- intent: affirm
+  examples: |
+    - ya
+    - iya
+    - benar
+    - setuju
+    - ok
+    - oke
+    - baik
+    - yes
+
+- intent: deny
+  examples: |
+    - tidak
+    - no
+    - bukan
+    - salah
+    - tidak setuju
+    - tidak mau
+
+- intent: ask_hotel_info
+  examples: |
+    - hotel
+    - info hotel
+    - kamar hotel
+    - akomodasi
+    - tempat menginap
+    - mau booking hotel
+    - hotel apa saja
+    - pilihan hotel
+    - lihat kamar
+    - hotels
+    - hotel information
+    - room info
+    - accommodation
+    - place to stay
+    - i want to book a hotel
+    - what hotels are available
+    - show me hotels
+    - hotel options
+    - pilihan hotel
+    - hotel choices
+    
+
+- intent: ask_hotel_list
+  examples: |
+    - hotel apa saja yang ada di tanjung lesung
+    - hotel apa yang tersedia
+    - ada hotel apa saja
+    - daftar hotel di tanjung lesung
+    - pilihan hotel yang tersedia
+    - hotel mana saja yang bisa dipilih
+    - what hotels are available in tanjung lesung?
+    - what hotels are available?
+    - list of hotels in tanjung lesung.
+    - available hotel options.
+    - which hotels can you choose?
+
+- intent: ask_hotel_facilities
+  examples: |
+    - fasilitas hotel
+    - fasilitas apa saja
+    - hotel ada fasilitas apa
+    - apa saja fasilitas di hotel
+    - fasilitas tanjung lesung
+    - fasilitas kalicaa villa
+    - fasilitas ladda bay
+    - fasilitas lalassa beach
+    - ada fasilitas apa di hotel
+    - saya bertanya fasilitas di tanjung lesung beach hotel?
+    - kalau fasilitas di lalassa beach club?
+    - dimana lokasi villa kalicaa?
+    - hotel facilities
+    - what facilities are available?
+    - what facilities are available at the hotel?
+    - tanjung lesung facilities
+    - kalicaa villa facilities
+    - ladda bay facilities
+    - lalassa beach facilities
+    - what facilities are available at the hotel?
+    - i'm asking about the facilities at tanjung lesung beach hotel?
+    - what about the facilities at lalassa beach club?
+    - where is the kalicaa villa located?
+    - [tanjung lesung](hotel_name) facilities
+    - [kalicaa](hotel_name) amenities
+
+- intent: select_hotel_tanjung_lesung
+  examples: |
+    - tanjung lesung beach resort
+    - pilih tanjung lesung
+    - mau tanjung lesung
+    - saya pilih tanjung lesung beach resort
+    - tanjung lesung
+    - beach resort
+    - choose tanjung lesung
+    - i want tanjung lesung
+    - i choose tanjung lesung beach resort
+    - tanjung lesung
+    - beach resort
+
+- intent: select_hotel_kalicaa_villa
+  examples: |
+    - kalicaa villa
+    - pilih kalicaa villa
+    - mau lihat kalicaa villa
+    - saya pilih kalicaa villa
+    - kalicaa
+    - villa kalicaa
+    - choose kalicaa villa
+    - i want to see kalicaa villa
+    - i choose kalicaa villa
+
+- intent: select_hotel_ladda_bay
+  examples: |
+    - ladda bay village
+    - pilih ladda bay village
+    - mau lihat ladda bay village
+    - saya pilih ladda bay village
+    - ladda bay
+    - ladda bay village
+    - choose ladda bay village
+    - i want to see ladda bay village
+
+- intent: select_hotel_lalassa_beach
+  examples: |
+    - lalassa beach club
+    - pilih lalassa beach
+    - mau lalassa beach club
+    - saya pilih lalassa beach club
+    - lalassa beach
+    - lalassa club
+    - i choose lalassa beach club
+    - i want to see lalassa beach club
+
+- intent: select_hotel
+  examples: |
+    - pilih hotel
+    - select hotel
+    - mau pilih hotel
+    - hotel ini
+    - choose hotel
+    - i want to choose hotel
+    - i want to see hotel
+    - this hotel
+
+- intent: ask_offerings
+  examples: |
+    - offering
+    - penawaran
+    - penawaran spesial
+    - deal terbaik
+    - apa yang ditawarkan
+    - ada offering apa
+    - lihat offering
+    - special offering
+    - best deal
+    - what did you ask_offerings
+
+- intent: ask_promos
+  examples: |
+    - ada promo apa
+    - promo apa saja
+    - diskon
+    - paket hemat
+    - ada diskon tidak
+    - promo terbaru
+    - what promotions
+    - any discounts
+    - current offers
+    - special deals
+    - discount available
+    - latest promos
+    - any deals today
+    - promo bulan ini
+    - this month promotion
+
+- intent: ask_family_gathering
+  examples: |
+    - family gathering
+    - reuni keluarga
+    - paket keluarga
+    - acara keluarga
+    - family event
+    - family reunion
+    - family package
+    - gathering package
+    - paket gathering keluarga
+
+
+- intent: ask_corporate_gathering
+  examples: |
+    - gathering kantor
+    - corporate gathering
+    - acara perusahaan
+    - team building
+    - gathering perusahaan
+    - acara kantor
+    - event corporate
+    - gathering karyawan
+    - kalau saya ingin mengadakan gathering kantor apakah bisa
+    - bisa mengadakan acara perusahaan
+    - untuk acara kantor tersedia tidak
+
+- intent: ask_meeting_room
+  examples: |
+    - meeting room
+    - ruang meeting
+    - ruang rapat
+    - conference room
+    - meeting space
+    - boardroom
+    - ruangan untuk meeting
+    - room for meeting
+
+- intent: select_room_type
+  examples: |
+    - villa courtyard
+    - villa teras
+    - villa fiji
+    - viriya 1
+    - viriya 2
+    - tara 1
+    - container cabin
+    - villa ungu
+    - villa bora
+    - pilih [zamrud cottage](room_type)
+    - mau [villa fiji](room_type)
+    - saya tertarik [viriya 1](room_type)
+    - [zamrud cottage](room_type)
+    - [mutiara cottage](room_type)
+    - [berlian cottage](room_type)
+    - pilih [villa courtyard](room_type)
+    - mau [villa fiji](room_type)
+    - i want [zamrud cottage](room_type)
+    - select [mutiara cottage](room_type)
+    - book [berlian cottage](room_type)
+    - interested in [villa courtyard](room_type)
+
+- intent: filter_kalicaa_pool
+  examples: |
+    - villa dengan private pool
+    - villa yang ada kolam renang
+    - mau villa yang punya pool
+    - villa tanpa pool
+    - villa yang tidak ada kolam renang
+    - villa no pool
+    - [dengan private pool](has_pool:yes)
+    - [tanpa private pool](has_pool:no)
+    - villa [dengan](has_pool:yes) kolam renang
+    - villa [tanpa](has_pool:no) kolam renang
+    - villa with private pool
+    - villa with swimming pool
+    - want a villa with a pool
+    - villa without pool
+    - villa without swimming pool
+    - villa without pool
+    - [with private pool](has_pool:yes)
+    - [without private pool](has_pool:no)
+    - villa [with](has_pool:yes) swimming pool
+    - villa [without](has_pool:no) swimming pool
+
+- intent: filter_by_budget
+  examples: |
+    - filter budget
+    - pilih berdasarkan harga
+    - budget under 2M
+    - cari yang murah
+    - yang paling mahal
+    - [budget](budget_range) friendly
+    - [luxury](budget_range) villa
+    - [mid range](budget_range) room
+    - budget filters 
+    - choose by price 
+    - budget under 2M 
+    - look for something cheap 
+    - the most expensive 
+    - [budget](budget_range) friendly 
+    - [luxury](budget_range) villa 
+    - [mid range](budget_range) room
+
+- intent: show_all_kalicaa_rooms
+  examples: |
+    - lihat semua villa kalicaa
+    - show all kalicaa rooms
+    - tampilkan semua villa kalicaa
+    - semua pilihan villa kalicaa
+    - daftar lengkap villa kalicaa
+    - View all Kalicaa villas
+    - Show all Kalicaa rooms
+    - Show all Kalicaa villas
+    - All Kalicaa villa options
+    - Complete list of Kalicaa villas
+
+- intent: show_all_rooms
+  examples: |
+    - lihat semua kamar
+    - show all rooms
+    - tampilkan semua villa
+    - lihat semua pilihan
+    - see all rooms
+    - show all rooms
+    - show all villas
+    - see all options
+
+- intent: back_to_menu
+  examples: |
+    - kembali ke menu
+    - menu utama
+    - back to menu
+    - home
+    - mulai lagi
+    - back to menu
+    - main menu
+    - back to menu
+    - home
+    - start again
+
+- intent: call_hotline
+  examples: |
+    - hubungi hotline
+    - call center
+    - telepon
+    - kontak customer service
+    - mau telepon
+    - hubungi tim
+    - contact us
+    - call hotline
+    - customer service contact please
+    - i want to call front desk
+    - i want to call cs
+
+- intent: more_details
+  examples: |
+    - more details
+    - detail lebih lanjut
+    - info lebih lanjut
+    - penjelasan lebih
+    - butuh info lebih
+    - mau tahu lebih detail
+    - more info
+    - more explanation
+    - need more information
+    - want to know more details
+
+- intent: ask_location
+  examples: |
+    - dimana lokasi hotel
+    - alamat tanjung lesung
+    - hotel dimana
+    - where is the hotel
+    - hotel location
+    - address of tanjung lesung
+    - where is it located
+    - hotel address
+    - lokasi [tanjung lesung](hotel_name)
+    - location of [kalicaa villa](hotel_name)
+
+- intent: complaint_room_issue
+  examples: |
+    - wifi tidak menyala
+    - lampu mati
+    - air tidak mengalir
+    - ac tidak dingin
+    - wifi not working
+    - lights are off
+    - no water
+    - ac not cold
+    - air conditioner broken
+    - [wifi](complaint_type) rusak
+    - [wifi](complaint_type) is broken
+    - problem with [water](complaint_type)
+    - masalah [ac](complaint_type)
+
+- intent: user_frustration
+  examples: |
+    - chatbot ini tidak membantu
+    - bot tidak bisa jawab apa-apa
+    - saya frustasi dengan bot ini
+    - bot ini jelek
+    - tidak berguna
+    - chatbot payah
+    - bot ini tidak mengerti
+    - saya kesal dengan bot
+    - bot bodoh
+    - tidak bisa bantu apa-apa
+    - aduh kesel nih chatbotnya apa-apa ga tau
+    - bot ini membingungkan
+    - tidak helpful sama sekali
+    - saya butuh bantuan manusia
+    - mau bicara dengan orang asli
+
+# NEw INTENT: Ask Specific Facilities
+- intent: ask_specific_facilities
+  examples: |
+    - fasilitas tanjung lesung beach resort
+    - fasilitas kalicaa villa apa saja
+    - fasilitas ladda bay village
+    - fasilitas lalassa beach club
+    - apa saja fasilitas di tanjung lesung resort
+    - fasilitas di kalicaa
+    - apa fasilitas di ladda bay
+    - fasilitas apa saja di lalassa
+
+# NEw INTENT: Transportation
+- intent: ask_transportation
+  examples: |
+    - transportasi ke tanjung lesung
+    - cara ke tanjung lesung
+    - naik apa ke tanjung lesung
+    - ada shuttle ke hotel
+    - transportasi dari jakarta
+    - bus ke tanjung lesung
+    - travel ke tanjung lesung
+    - transportasi ke hotel
+    - cara ke tanjung lesung
+    - ada shuttle
+    - transportation to hotel
+    - how to get there
+    - is there shuttle
+    - airport transfer
+    - antar jemput bandara
+
+- intent: help_faq
+  examples: |
+    - bantuan
+    - help
+    - panduan
+    - cara menggunakan bot
+    - apa yang bisa bot ini lakukan
+    - menu bantuan
+    - faq
+    - frequently asked questions
+
+- intent: select_discount_room
+  examples: |
+    - discount room
+    - pilih discount room
+    - mau discount room
+    - saya tertarik discount room
+
+- intent: select_water_sport
+  examples: |
+    - water sport
+    - pilih water sport
+    - mau water sport
+    - saya tertarik water sport
+
+- intent: select_trip_island
+  examples: |
+    - trip island
+    - pilih trip island
+    - mau trip island
+    - saya tertarik trip island
+
+- intent: select_family_package
+  examples: |
+    - one day family
+    - full day family
+    - long stay family
+    - paket one day family
+    - mau full day gathering
+    - pilih long stay gathering
+
+- intent: select_meeting_package
+  examples: |
+    - half day meeting
+    - full day meeting room
+    - paket half day meeting
+    - mau full day meeting
+    - pilih half day rapat
+
+- intent: book_now
+  examples: |
+    - booking
+    - pesan sekarang
+    - mau pesan
+    - reservasi
+    - book now
+    - make reservation
+    - i want to book
+    - reserve room
+    - booking kamar
+    - book a room
+
+- intent: ask_checkin_checkout
+  examples: |
+    - jam check in check out
+    - waktu check in
+    - kapan bisa check in
+    - jam check out
+    - check in jam berapa
+    - check out jam berapa
+    - jam masuk hotel
+    - jam keluar hotel
+    - check in time
+    - check out time
+    - when can i check in
+
+- intent: ask_breakfast
+  examples: |
+    - ada sarapan
+    - breakfast included
+    - sarapan gratis
+    - is breakfast included
+    - free breakfast
+    - morning meal
+    - menu sarapan
+    - breakfast menu
+
+- intent: ask_children_fee
+  examples: |
+    - anak kecil bayar tidak
+    - biaya anak
+    - anak gratis
+    - kebijakan anak
+    - usia anak gratis
+    - apakah bawa anak kecil dikenakan additional charge
+    - bagaimana dengan anak 8 tahun
+    - anak di bawah umur
+    - kalau bawa anak kena charge tambahan
+
+- intent: ask_airport_shuttle
+  examples: |
+    - antar jemput bandara
+    - shuttle bandara
+    - transportasi dari bandara
+    - cara ke hotel dari bandara
+    - dari bandara ke hotel
+
+- intent: ask_wifi
+  examples: |
+    - ada wifi
+    - wifi gratis
+    - internet tersedia
+    - koneksi wifi
+    - bagaimana dengan wifi
+    - apakah ada di hotel
+    - apakah setiap kamar di hotel tanjung lesung punya wifi
+    - is there wifi
+    - free wifi
+    - internet available
+    - wifi password
+    - koneksi internet
+
+- intent: ask_meeting_facilities
+  examples: |
+    - fasilitas meeting room
+    - apa saja fasilitasnya
+    - perlengkapan meeting
+    - fasilitas ruang rapat
+    - apakah di tanjung lesung hotel ada meeting room
+
+- intent: ask_meeting_capacity
+  examples: |
+    - kapasitas meeting room
+    - berapa orang muat
+    - maksimal berapa orang
+    - ukuran ruangan
+
+- intent: ask_meeting_packages
+  examples: |
+    - paket meeting
+    - paket rapat
+    - meeting package
+    - harga meeting room
+    - bagaimana dengan paket meeting
+
+- intent: ask_urgent_booking
+  examples: |
+    - booking mendadak
+    - reservasi dadakan
+    - bisa pesan hari ini
+    - booking urgent
+
+- intent: ask_room_layout
+  examples: |
+    - layout ruangan
+    - susunan kursi
+    - arrangement ruang
+    - u shape
+    - classroom setup
+
+- intent: ask_group_discount
+  examples: |
+    - diskon grup
+    - harga rombongan
+    - diskon banyak kamar
+    - harga korporat grup
+    - diskon untuk rombongan
+
+- intent: ask_corporate_rate
+  examples: |
+    - harga perusahaan
+    - rate korporat
+    - kontrak perusahaan
+    - harga khusus perusahaan
+
+- intent: ask_newsletter
+  examples: |
+    - sosial media
+    - follow instagram
+    - akun resmi
+    - media sosial hotel
+
+- intent: ask_gathering_packages
+  examples: |
+    - paket family gathering
+    - gathering lengkap
+    - kalau mau family gathering apakah bisa di kalicaa villa
+    - paket untuk family gathering
+    - ada paket gathering tidak
+
+- intent: ask_gathering_price
+  examples: |
+    - apakah akan dapat harga khusus
+    - harga khusus untuk gathering
+    - diskon untuk gathering
+    - biaya gathering
+    - harga paket gathering
+    - maksud saya untuk paket gathering
+    - harga gathering berapa
+    - biaya acara gathering
+    - penawaran harga gathering
+
+- intent: ask_gathering_facilities
+  examples: |
+    - fasilitas family gathering
+    - tempat acara keluarga
+    - fasilitas family
+    - area bermain
+
+- intent: ask_mc_services
+  examples: |
+    - ada mc tidak
+    - event organizer
+    - pembawa acara
+    - jasa mc
+
+# New FAQ Intents
+- intent: ask_beaches
+  examples: |
+    - pantai apa saja yang ada di tanjung lesung
+    - pantai apa yang dekat dari hotel
+    - pantai di sekitar hotel
+    - pantai terdekat
+    - ada pantai apa saja
+
+- intent: ask_watersport_available
+  examples: |
+    - apakah tersedia watersport
+    - ada watersport tidak
+    - tersedia aktivitas air
+    - watersport ada
+
+- intent: ask_watersport_types
+  examples: |
+    - watersport apa saja
+    - jenis watersport
+    - aktivitas air apa saja
+    - olahraga air tersedia
+
+- intent: ask_watersport_price
+  examples: |
+    - harga watersport
+    - biaya watersport
+    - tarif aktivitas air
+    - harganya berapa
+
+- intent: ask_reservation_tutorial
+  examples: |
+    - tutorial melakukan reservasi
+    - cara booking
+    - tutorial booking
+    - bagaimana cara reservasi
+    - cara pesan kamar
+
+- intent: ask_trip_options
+  examples: |
+    - apakah ada trip lain di tanjung lesung
+    - trip apa saja
+    - paket trip
+    - bagaimana dengan paket trip
+    - ada trip island
+    - pilihan trip
+
+- intent: bot_challenge
+  examples: |
+    - apakah kamu bot
+    - kamu robot ya
+    - are you a bot
+    - siapa kamu
+
+- intent: thanks
+  examples: |
+    - makasih
+    - thank you
+    - thx
+    - terimakasih banyak
+
+- intent: out_of_scope
+  examples: |
+    - cuaca hari ini
+    - berita terbaru
+    - resep masakan
+    - cara memasak
+    - harga saham
+    
